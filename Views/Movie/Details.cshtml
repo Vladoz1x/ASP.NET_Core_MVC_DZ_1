@@ -1,0 +1,56 @@
+﻿@model ASPNET_Core_MVC_DZ_1.Models.Movie
+
+<h3>Деталі</h3>
+<h4>Детальна інформація про фільм</h4>
+<hr />
+
+<div class="details-container">
+
+    <img src="@Html.DisplayFor(model => model.Poster)"
+         alt="@Model?.Title"
+         class="poster"
+         style="max-width: 300px; height: auto; justify-self: center;" />
+
+    <dl>
+        <dt class="detail-label">
+            @Html.DisplayNameFor(model => model.Title)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Title)
+        </dd>
+
+        <dt class="detail-label">
+            @Html.DisplayNameFor(model => model.Genre)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Genre)
+        </dd>
+
+        <dt class="detail-label">
+            @Html.DisplayNameFor(model => model.ReleaseYear)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.ReleaseYear)
+        </dd>
+
+        <dt class="detail-label">
+            @Html.DisplayNameFor(model => model.Director)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Director)
+        </dd>
+
+        <dt class="detail-label">
+            @Html.DisplayNameFor(model => model.Desc)
+        </dt>
+        <dd class="desc" style="height: auto; min-height: 100px;">
+            @Html.DisplayFor(model => model.Desc)
+        </dd>
+
+        <div class="btns" style="margin-top: 30px;">
+            <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn">Редагувати</a>
+            <a asp-action="Delete" asp-route-id="@Model?.Id" class="btn btn-danger">Видалити</a>
+            <a asp-action="Index" class="btn" style="background-color: var(--nav-bg);">Назад до списку</a>
+        </div>
+    </dl>
+</div>

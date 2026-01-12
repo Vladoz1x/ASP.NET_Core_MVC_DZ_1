@@ -1,0 +1,58 @@
+﻿@model ASPNET_Core_MVC_DZ_1.Models.Movie
+
+<h3 class="text-danger" style="text-align: center; color: var(--accent-color);">Ви впевнені, що хочете видалити цей фільм?</h3>
+<h4 style="text-align: center; margin-bottom: 30px;">Цю дію неможливо скасувати.</h4>
+
+<div class="details-container">
+
+    <img src="@Html.DisplayFor(model => model.Poster)"
+         alt="@Model?.Title"
+         class="poster"
+         style="max-width: 300px; height: auto; align-self: flex-start;" />
+
+    <dl>
+        <dt class="detail-label">
+            @Html.DisplayNameFor(model => model.Title)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Title)
+        </dd>
+
+        <dt class="detail-label">
+            @Html.DisplayNameFor(model => model.Genre)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Genre)
+        </dd>
+
+        <dt class="detail-label">
+            @Html.DisplayNameFor(model => model.ReleaseYear)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.ReleaseYear)
+        </dd>
+
+        <dt class="detail-label">
+            @Html.DisplayNameFor(model => model.Director)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Director)
+        </dd>
+
+        <dt class="detail-label">
+            @Html.DisplayNameFor(model => model.Desc)
+        </dt>
+        <dd class="desc" style="height: auto; min-height: 100px;">
+            @Html.DisplayFor(model => model.Desc)
+        </dd>
+
+        <div class="btns" style="margin-top: 30px; display: flex; align-items: center;">
+            <form asp-action="Delete" style="width: 100%;">
+                <input type="hidden" asp-for="Id" />
+                <input type="submit" value="Видалити" class="btn btn-danger" style="width: 100%;" />
+            </form>
+
+            <a asp-action="Index" class="btn" style="background-color: var(--nav-bg); width: 100%;">Назад до списку</a>
+        </div>
+    </dl>
+</div>
